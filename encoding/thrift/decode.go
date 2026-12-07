@@ -685,5 +685,8 @@ func skipStruct(r Reader) error {
 }
 
 func skipField(r Reader, f Field) error {
+	if r.Protocol().Features()&CoalesceBoolFields != 0 && (f.Type == TRUE || f.Type == FALSE) {
+		return nil
+	}
 	return skip(r, f.Type)
 }
